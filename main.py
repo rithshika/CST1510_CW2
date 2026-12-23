@@ -1,7 +1,9 @@
 import streamlit as st
+from pathlib import Path
 
 from app_model.db import connect_database
 from app_model.schema import create_user_table
+from app_model.records import load_csv
 from app_model.session import init_session, log_in, log_out
 from app_model.users import get_user, login_user, register_user
 
@@ -11,6 +13,31 @@ init_session()
 
 conn = connect_database()
 create_user_table(conn)
+
+# Check if the records table exists
+cur = conn.cursor()
+cur.execute(
+    "SELECT name FROM sqlite_master "
+    "WHERE type='table' AND name='records'"
+)
+
+records_table = cur.fetchone()
+
+# Load CSV data if the table is missing or empty
+if records_table is None:
+    records_count = 0
+else:
+    cur.execute("SELECT COUNT(*) FROM records")
+    records_count = cur.fetchone()[0]
+
+if records_count == 0:
+    csv_file = Path(__file__).parent / "DATA" / "raw.csv"
+
+    if csv_file.exists():
+        load_csv(conn, csv_file)
+        conn.commit()
+    else:
+        st.error("DATA/raw.csv was not found.")
 
 st.title("CST1510 Data App")
 
