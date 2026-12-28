@@ -7,7 +7,7 @@
 [![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/built%20with-Streamlit-ff4b4b.svg)](https://streamlit.io/)
 
-[Demo Video](https://app.clipchamp.com/consumer/editor?driveId=A75D52EEB8AA07A6&folderId=A75D52EEB8AA07A6%21sb9ac8078e2734ac8948d6257b0a9389b&itemId=A75D52EEB8AA07A6%21sd3603fdabf254937870426f35988a592)
+[Demo Video](https://drive.google.com/file/d/1CAOcuhQhAN3H0c5GRkTJoDQ87Rj7fuKq/view?usp=sharing)
 
 <img src="docs/screenshot-dashboard.png" alt="Dashboard screenshot" width="800">
 
